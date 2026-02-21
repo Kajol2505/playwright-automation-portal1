@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Automation Studio Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>🚀 Automation Studio Pro</h1>
+
+  <!-- ADD TEST -->
+  <div class="card">
+    <h2>Add Test Case</h2>
+    <div class="form-row">
+      <input id="tcId" placeholder="Test Case ID">
+      <input id="tcName" placeholder="Test Name">
+      <input id="tcProject" placeholder="Project Name">
+      <input id="tcUrl" placeholder="URL">
+      <button onclick="record()">Record</button>
+    </div>
+  </div>
+
+  
+  <!-- FILTERS -->
+  <div class="card">
+    <h2>Test Cases</h2>
+
+<div class="stats">
+  <div class="stat-card">
+    <h3>Total</h3>
+    <p id="totalCount">0</p>
+  </div>
+  <div class="stat-card passed">
+    <h3>Passed</h3>
+    <p id="passedCount">0</p>
+  </div>
+  <div class="stat-card failed">
+    <h3>Failed</h3>
+    <p id="failedCount">0</p>
+  </div>
+</div>
+
+    <div class="filter-row">
+      <select id="projectFilter" onchange="applyFilter()">
+        <option value="All">All Projects</option>
+      </select>
+
+      <input type="text" id="searchInput"
+        placeholder="Search by ID or Name"
+        onkeyup="applyFilter()">
+
+      <button onclick="runSelected(false)">Run Selected</button>
+      <button class="live" onclick="runSelected(true)">Run Selected Live</button>
+
+      <!-- NEW SCHEDULER BUTTON -->
+<button id="scheduleRunBtn">Schedule Run</button>
+<input type="datetime-local" id="scheduleDateTime">
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px;">Select</th>
+          <th style="width:100px;">ID</th>
+          <th>Name</th>
+          <th style="width:150px;">Project</th>
+          <th style="width:120px;">Status</th>
+          <th style="width:250px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="testTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
