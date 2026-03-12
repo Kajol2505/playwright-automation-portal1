@@ -6,7 +6,7 @@ module.exports = defineConfig({
     ['json', { outputFile: 'data/results.json' }]
   ],
   use: {
-    headless: true,
+    headless: false,
     screenshot: 'on',
     trace: 'on'
   }
